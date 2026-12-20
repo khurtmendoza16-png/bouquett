@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>For you 🌸</title>
+<meta name="description" content="A pixel-mosaic digital flower bouquet of sunflowers, roses, lilies and tulips that slowly rotates, with a blue butterfly, a short heartfelt message, a button for random sweet notes, floating petals and a comment box. Styled like a pixel-art gift on a dark background.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0a0710;--fg:#f6e9ef;--mut:#c9a9b8;--ac:#ff7aa8;--card:#1b1424;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:dark;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif;text-align:center;overflow-x:hidden}
+main{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+h1{font-weight:400;font-style:italic;font-size:2rem;margin:8px 0 4px;color:var(--ac)}
+canvas{width:min(92vw,420px);height:auto;aspect-ratio:120/150;image-rendering:pixelated}
+#msg{font-size:1.25rem;line-height:1.4;margin:6px 0 2px}#sig{color:var(--mut);font-style:italic;margin:0 0 18px}
+.row{display:flex;flex-direction:column;gap:10px;align-items:center}
+button,.lk{font:inherit;color:var(--fg);background:var(--card);border:1px solid #4a3558;border-radius:999px;padding:12px 22px;min-width:230px;cursor:pointer;text-decoration:none;display:inline-block}
+button:active{background:#2c2040}
+#cm{margin-top:14px}textarea,input{width:100%;box-sizing:border-box;font:inherit;color:var(--fg);background:var(--card);border:1px solid #4a3558;border-radius:12px;padding:10px;margin:6px 0}
+#note{color:var(--mut);font-size:.95rem;min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(88vw,380px);background:var(--card);border:1px solid var(--ac);border-radius:16px;padding:16px;font-size:1.1rem;z-index:20;animation:in .35s ease-out}
+.pt{position:fixed;bottom:110px;font-size:1.7rem;pointer-events:none;z-index:15;animation:fl 2.6s ease-out forwards}
+@keyframes fl{to{transform:translate(var(--dx),-70vh) rotate(var(--r));opacity:0}}
+@keyframes in{from{opacity:0;transform:translate(-50%,12px)}}
+.ed{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:30;min-width:0;padding:8px 14px}
+.pn{position:fixed;inset:0;background:var(--bg);z-index:40;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 40px;text-align:left}
+.pn label{display:block;margin-top:10px;color:var(--mut);font-size:.9rem}
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:opacity .8s}
+#intro .g{font-size:5rem;animation:bob 1.8s ease-in-out infinite}#intro p{color:var(--mut);font-style:italic}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+.pre #c,.pre #msg,.pre #sig,.pre .row{opacity:0}#c,#msg,#sig,.row{transition:opacity 1.4s}#msg{min-height:2.8em}
+.fp{position:fixed;top:0;z-index:0;pointer-events:none;opacity:.5;animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,-10vh) rotate(0)}to{transform:translate(var(--sw),110vh) rotate(360deg)}}
+main{position:relative;z-index:1}
+</style></head><body><div id="intro"><div class="g">🎁</div><p>Tap to open</p></div><main>
+<h1>For you,</h1>
+<canvas id="c" width="120" height="150" aria-label="A slowly turning bouquet of sunflowers, roses, lilies and tulips with a blue butterfly"></canvas>
+<p id="msg"></p><p id="sig"></p>
+<div class="row"><button id="b1">A little note 💌</button><button id="b2">Send flowers 🌸</button></div>
+</main>
+<script id="cfg" type="application/json">{"msg":"No matter what happens, I’m here.","sign":"Khurt","list":["No matter what happens, I’m here.","You don’t have to be okay all the time. I’m still here.","You’re not alone, Mikhs.","Bad day? Tap again. I’ve got more flowers.","Proud of you. Always.","These flowers never wilt, and neither will I being here.","Breathe. You’re doing better than you think.","If today is heavy, let me carry a little of it.","You matter to me, more than you know.","Whatever tomorrow brings, I’ve got your back."]}</script>
+<script>
+const $=i=>document.getElementById(i);let CFG=JSON.parse($('cfg').textContent);
+function show(){$('msg').textContent=CFG.msg;$('sig').textContent='Love, '+CFG.sign}show();document.body.classList.add('pre');
+const W=120,H=150,cx=$('c').getContext('2d'),img=cx.createImageData(W,H),D=img.data;
+const rnd=i=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)},cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+function px(x,y,c,b){x|=0;y|=0;if(x<0||y<0||x>=W||y>=H)return;const i=(y*W+x)*4,n=(.88+.24*rnd(x*7+y*131))*b*(((x+y)&1)?1:.96);D[i]=Math.min(255,c[0]*n);D[i+1]=Math.min(255,c[1]*n);D[i+2]=Math.min(255,c[2]*n);D[i+3]=255}
+function col(t,rr,a,u,v){
+if(t==0){const p=Math.abs(Math.cos(a*6.5));if(rr<.4){const g=Math.sin(rr*40+a*5)*.5+.5;return[70+50*g+20*rnd(u*50+v*70),38+28*g,12+10*g]}if(rr<.46)return[60,35,10];if(rr>.66+.34*p)return null;const w=.8+.2*p;return[255*w,(120+120*rr)*w,15+25*p]}
+if(t==1){if(rr>.95+.05*Math.sin(a*4))return null;const s=Math.sin(rr*14+a*1.8)*.5+.5,l=Math.pow(s,6);if(s<.08)return[110,20,55];return[200+40*s+15*l,55+45*s+80*l,95+40*s+60*l]}
+if(t==2){const k=Math.abs(Math.cos(a*3)),sp=Math.abs(Math.sin(a*3));if(rr>.3+.7*k*k)return null;if(rr<.12)return[205,225,140];if(sp<.14&&rr<.62)return rr>.5?[210,115,45]:[240,232,175];if(rnd(u*61+v*97)>.88&&rr<.7&&rr>.2)return[150,30,80];return k>.93?[215,55,120]:[255-25*(1-rr),215-120*(1-rr),232-75*(1-rr)]}
+if(t==3){const l=Math.abs(Math.sin(a*1.5));if(rr>.8+.2*l)return null;if(l<.07)return[165,55,95];return[225+25*rr*l,70+110*rr,110+85*rr*l]}
+if(rr>1)return null;if(Math.abs(v)<.07)return[95,170,110];const g=1-rr;return Math.abs(Math.sin(u*7+Math.abs(v)*5))<.09?[40,105,70]:[14+22*g,58+42*g,40]}
+function shape(sx,sy,rx,ry,t,rot,b){for(let dy=-ry;dy<=ry;dy++)for(let dx=-rx;dx<=rx;dx++){const u=dx/rx,v=dy/ry,rr=Math.hypot(u,v);if(rr>1)continue;const c=col(t,rr,Math.atan2(v,u)+rot,u,v);if(c)px(sx+dx,sy+dy,c,b*(1-.12*u-.18*v)*(.8+.2*(1-rr)))}}
+const FL=[],LV=[];const cy=64,R=44,Ry=40;
+for(let k=0;k<30;k++){const e=1.9*Math.sqrt((k+.5)/30),a=k*2.39996;FL.push({e,a,t:[2,1,2,3,0][k%5],r:(11-e*1.8+rnd(k+3)*2)*(k%5%2==0&&k%5<4?1.15:1),rot:rnd(k)*6.28})}
+for(let i=0;i<12;i++)LV.push({e:1.4+rnd(i+50)*.9,a:i*.55,r:11+rnd(i)*3,rot:rnd(i+9)*.6});
+function pos(o,th){const s=Math.sin(o.e),x=R*s*Math.cos(o.a),z=R*s*Math.sin(o.a);return{x:60+x*Math.cos(th)-z*Math.sin(th),z:x*Math.sin(th)+z*Math.cos(th),y:cy-Ry*Math.cos(o.e),nz:s*(Math.cos(o.a)*Math.sin(th)+Math.sin(o.a)*Math.cos(th))}}
+function wrap(th){for(let y=68;y<143;y++){const hw=58*(1-(y-68)/78)+2;for(let x=60-hw;x<=60+hw;x++){const f=Math.sin((x-60)*.3+th*2.5)*.5+.5,edge=Math.abs(x-60)>hw-2;px(x,y,edge?[245,185,205]:[190,118,142],.7+.4*f)}}}
+function ribbon(){for(let x=60-30;x<=60+30;x++)for(let y=116;y<120;y++)px(x,y,[255,225,235],1);for(const s of[-1,1]){for(let dy=-4;dy<=4;dy++)for(let dx=0;dx<=9;dx++)if((dx/9)*(dx/9)+(dy/4)*(dy/4)<=1)px(60+s*(dx+1),118+dy,[255,170,200],1.05);for(let i=0;i<9;i++)px(60+s*(2+i*.5),120+i,[255,215,230],1)}for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)px(60+dx,118+dy,[235,120,165],1)}
+function fly(t){const bx=18+10*Math.sin(t*.7),by=22+6*Math.cos(t*1.1),f=Math.abs(Math.sin(t*9));for(const s of[-1,1])for(let dy=-3;dy<=3;dy++)for(let dx=0;dx<=1+4*f;dx++)if((dx/(1+4*f))**2+(dy/3)**2<=1)px(bx+s*(dx+1),by+dy-1,dy<0?[70,150,255]:[40,100,220],1);for(let i=-2;i<=2;i++)px(bx,by+i,[20,20,50],1)}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=0;
+function frame(ms){requestAnimationFrame(frame);if(ms-last<33)return;last=ms;const t=ms/1000,th=calm?.5:t*.35;D.fill(0);wrap(th);
+LV.map(o=>({o,p:pos(o,th)})).forEach(q=>shape(q.p.x|0,q.p.y|0,(q.o.r*1.3)|0,(q.o.r*.55)|0,4,q.o.rot,.8));
+FL.map(o=>({o,p:pos(o,th)})).sort((a,b)=>a.p.z-b.p.z).forEach(q=>{const v=cl(q.p.nz*1.2+.5,0,1),r=Math.round(q.o.r);shape(q.p.x|0,q.p.y|0,Math.max(3,Math.round(r*(.5+.5*v))),r,q.o.t,q.o.rot,.6+.4*v)});
+ribbon();fly(t);cx.putImageData(img,0,0)}
+requestAnimationFrame(frame);
+let li=-1,tt;function toast(s){document.querySelectorAll('.toast').forEach(e=>e.remove());const d=document.createElement('div');d.className='toast';d.dataset.tmp=1;d.textContent=s;d.onclick=()=>d.remove();document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>{d.style.transition='opacity .6s';d.style.opacity=0;setTimeout(()=>d.remove(),600)},2400)}
+$('b1').onclick=()=>{const L=CFG.list;if(!L.length)return;let i;do i=Math.floor(Math.random()*L.length);while(i==li&&L.length>1);li=i;toast(L[i])};
+$('b2').onclick=()=>{const E=['🌸','💖','🌷','🌻','🌹','🦋'];for(let i=0;i<14;i++){const p=document.createElement('span');p.className='pt';p.dataset.tmp=1;p.textContent=E[i%E.length];p.style.left=(8+Math.random()*80)+'vw';p.style.setProperty('--dx',(Math.random()*120-60)+'px');p.style.setProperty('--r',(Math.random()*360-180)+'deg');p.style.animationDelay=(i*.08)+'s';p.onanimationend=()=>p.remove();document.body.appendChild(p)}};
+function typeIn(){const t=CFG.msg,m=$('msg');let i=0;const id=setInterval(()=>{m.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(id);$('sig').style.opacity=1}},55)}
+function petals(){if(calm)return;const E=['🌸','🌷','✨','🌼'];for(let i=0;i<14;i++){const p=document.createElement('span');p.className='fp';p.textContent=E[i%4];p.style.left=Math.random()*96+'vw';p.style.fontSize=(12+Math.random()*10)+'px';p.style.setProperty('--sw',(Math.random()*80-40)+'px');p.style.animationDuration=(14+Math.random()*10)+'s';p.style.animationDelay=(-Math.random()*20)+'s';document.body.appendChild(p)}}
+$('intro').onclick=()=>{const n=$('intro');n.style.opacity=0;n.style.pointerEvents='none';document.body.classList.remove('pre');setTimeout(()=>n.remove(),900);petals();if(calm){$('sig').style.opacity=1;return}$('msg').textContent='';$('sig').style.opacity=0;setTimeout(typeIn,900)};
+</script></body></html>
