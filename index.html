@@ -2,6 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><title>For you 🌸</title>
 <meta name="description" content="A pixel-mosaic digital flower bouquet of sunflowers, roses, lilies and tulips that slowly rotates, with a blue butterfly, a short heartfelt message, a button for random sweet notes, floating petals and a comment box. Styled like a pixel-art gift on a dark background.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#0a0710">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="For Mikha">
 <style>
 :root{--bg:#0a0710;--fg:#f6e9ef;--mut:#c9a9b8;--ac:#ff7aa8;--card:#1b1424;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:dark;background:var(--bg)}
@@ -68,4 +73,12 @@ $('b2').onclick=()=>{const E=['🌸','💖','🌷','🌻','🌹','🦋','🎀','
 function typeIn(){const t=CFG.msg,m=$('msg');let i=0;const id=setInterval(()=>{m.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(id);$('sig').style.opacity=1}},55)}
 function petals(){if(calm)return;const E=['🌸','🌷','✨','🌼','💠'];for(let i=0;i<14;i++){const p=document.createElement('span');p.className='fp';p.textContent=E[i%4];p.style.left=Math.random()*96+'vw';p.style.fontSize=(12+Math.random()*10)+'px';p.style.setProperty('--sw',(Math.random()*80-40)+'px');p.style.animationDuration=(14+Math.random()*10)+'s';p.style.animationDelay=(-Math.random()*20)+'s';document.body.appendChild(p)}}
 $('intro').onclick=()=>{const n=$('intro');n.style.opacity=0;n.style.pointerEvents='none';document.body.classList.remove('pre');setTimeout(()=>n.remove(),900);petals();if(calm){$('sig').style.opacity=1;return}$('msg').textContent='';$('sig').style.opacity=0;setTimeout(typeIn,900)};
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
+</body></html>
